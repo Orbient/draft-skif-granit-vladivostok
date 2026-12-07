@@ -1,0 +1,245 @@
+---
+import { getImage } from 'astro:assets';
+import { img } from '../lib/img';
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Logo from '../components/Logo.astro';
+import { company, nav, steps, prices, reviews, faq, topics } from '../data/site';
+const base = import.meta.env.BASE_URL;
+const granite = await getImage({ src: img('granite'), width: 900, format: 'webp', quality: 72 });
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<Base>
+  <p class="draft">
+    <span>Черновик сайта для мастерской «Скиф Гранит». Подготовила студия <a href="https://orbient.pro" target="_blank" rel="noopener">Orbient</a>, заявки отсюда пока не отправляются.</span>
+  </p>
+
+  <header class="top" data-top>
+    <a class="logo" href={base} aria-label="Скиф Гранит, на главную"><Logo /></a>
+    <a class="top-phone" href={`tel:${company.tel}`}>{company.phone}</a>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu" data-burger><span></span><span></span></button>
+  </header>
+
+  <div class="bar" data-bar inert>
+    <a class="logo" href={base} aria-label="Скиф Гранит, на главную"><Logo /></a>
+    <nav class="bar-nav" aria-label="Разделы, закреплённое меню">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    <a class="top-phone" href={`tel:${company.tel}`}>{company.phone}</a>
+  </div>
+
+  <dialog class="menu" id="menu" aria-label="Меню" data-menu>
+    <button class="menu-close" type="button" aria-label="Закрыть меню" data-menu-close><span></span><span></span></button>
+    <nav aria-label="Разделы">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    <a class="menu-phone" href={`tel:${company.tel}`}>{company.phone}</a>
+    <p class="menu-note">{company.address}<br />{company.hours}</p>
+  </dialog>
+
+  <main id="main">
+    <section class="hero" data-hero style={`--smoke-a:url(${base}smoke-a.webp);--smoke-b:url(${base}smoke-b.webp)`}>
+      <div class="hero-img" data-hero-img>
+        <Pic name="hero" alt="Стела из чёрного гранита с колотыми краями на постаменте, вокруг дым" sizes="(max-width: 760px) 180vw, 80vw" widths={[828, 1280, 1920, 2752]} quality={78} eager />
+      </div>
+      <div class="smoke smoke-back" aria-hidden="true"><i class="fog fog-a"></i><i class="fog fog-b"></i></div>
+      <div class="smoke smoke-front" aria-hidden="true"><i class="fog fog-c"></i></div>
+      <div class="hero-in">
+        <h1 class="hero-h1">
+          <span class="hero-title metal" data-hero-title>Скиф Гранит</span>
+          <span class="hero-sub" data-hero-fade>Памятники из гранита во Владивостоке</span>
+        </h1>
+        <div class="hero-side" data-hero-fade>
+          <p class="hero-side-name">Мастерская на Трамвайной</p>
+          <p>Делаем памятники на заказ, гравируем портреты и сами ставим их на место. Макет надписи и портрета показываем до начала работы.</p>
+        </div>
+        <div class="hero-cta" data-hero-fade>
+          <a class="btn" href="#request"><span class="btn-txt">Обсудить памятник</span><span class="btn-ico" set:html={arrow} /></a>
+          <a class="hero-tel" href={`tel:${company.tel}`}>{company.phone}</a>
+        </div>
+        <nav class="hero-nav" aria-label="Разделы" data-hero-fade>
+          <a href={base} aria-current="page">Главная</a>
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="about-text">
+        <h2 class="h2" id="about-h" data-title>О мастерской</h2>
+        <p data-rise>«Скиф Гранит» работает с камнем на Трамвайной улице во Владивостоке, во дворе торгового дома «Зеркальный». Заказ от первого звонка до установки ведёт Иван: подбирает камень под бюджет, готовит макет и остаётся на связи, пока памятник не встанет на место.</p>
+        <p data-rise>Работаем по договору. После установки присылаем фотоотчёт.</p>
+        <dl class="facts" data-rise>
+          <div><dt>Оценка в 2ГИС</dt><dd><span data-count>5,0</span> из 5</dd></div>
+          <div><dt>Открыто</dt><dd>каждый день, 9–20</dd></div>
+          <div><dt>Памятник</dt><dd>от 10 000 ₽</dd></div>
+        </dl>
+        <a class="btn btn-ghost" href="#work" data-rise><span class="btn-txt">Как мы работаем</span><span class="btn-ico" set:html={arrow} /></a>
+      </div>
+      <div class="collage">
+        <figure class="c-a" data-reveal><Pic name="polish" alt="Шлифовка гранитной плиты в мастерской" sizes="(max-width: 900px) 60vw, 22vw" widths={[400, 640, 900]} /></figure>
+        <figure class="c-b" data-reveal><Pic name="engrave" alt="Гравировка узора на полированном граните" sizes="(max-width: 900px) 40vw, 14vw" widths={[320, 480, 700]} /></figure>
+        <figure class="c-c" data-reveal><Pic name="edge" alt="Колотый край и полированная грань гранита" sizes="(max-width: 900px) 40vw, 14vw" widths={[320, 480, 700]} /></figure>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-h">
+      <h2 class="h2 center" id="work-h" data-title>Как делаем памятник</h2>
+      <ol class="mosaic" data-mosaic>
+        {steps.map((s, i) => (
+          <li class={`tile t${i}`} data-tile>
+            <figure>
+              <div class="tile-img"><Pic name={s.img} alt={s.alt} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 40vw" widths={[480, 720, 1080, 1400]} /></div>
+              <figcaption><h3>{s.title}</h3><p>{s.text}</p></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="statement" aria-labelledby="st-h">
+      <h2 class="st-title" id="st-h">
+        <span class="st-l metal" data-st="-1">Хороший камень</span>
+        <span class="st-r metal" data-st="1">и живой портрет</span>
+      </h2>
+      <figure class="st-img" data-st-img><Pic name="engrave" alt="Гравировка рисунка на полированном чёрном граните" sizes="(max-width: 760px) 70vw, 26vw" widths={[400, 640, 960]} /></figure>
+      <blockquote class="st-quote" data-rise>
+        <p>«Посоветовали не городить ничего лишнего, а просто взять хороший камень и сделать большой портрет».</p>
+        <footer>Александра П., отзыв в 2ГИС</footer>
+      </blockquote>
+    </section>
+
+    <section class="prices" id="prices" aria-labelledby="prices-h">
+      <div class="sec-head">
+        <h2 class="h2" id="prices-h" data-title>Цены</h2>
+        <p data-rise>Цены из карточки мастерской в 2ГИС на 30 июня 2026 года. Точную сумму назовём, когда выберете камень, размер и надпись.</p>
+      </div>
+      <div class="prices-body">
+        <div class="prices-stone" aria-hidden="true">
+          <figure data-prices-img><Pic name="stele" alt="" sizes="(max-width: 760px) 40vw, 14vw" widths={[320, 480, 700]} /></figure>
+        </div>
+        <ul class="rows">
+          {prices.map((p) => (
+            <li class="row" data-row>
+              <span class="row-price">{p.price}</span>
+              <span class="row-name">{p.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="sec-foot"><a class="btn" href="#request" data-topic="Расчёт стоимости"><span class="btn-txt">Узнать точную цену</span><span class="btn-ico" set:html={arrow} /></a></div>
+    </section>
+
+    <section class="maket" id="maket" aria-labelledby="maket-h" style={`--granite:url(${granite.src})`}>
+      <div class="sec-head">
+        <h2 class="h2" id="maket-h" data-title>Макет надписи</h2>
+        <p data-rise>Наберите имя и даты и посмотрите, как они лягут на чёрный гранит. Макет можно сразу отправить мастеру: он поправит его и посчитает гравировку.</p>
+      </div>
+      <div class="maket-grid">
+        <div class="maket-form" data-maket>
+          <label class="line"><span>Фамилия</span><input name="m-last" value="Соколова" maxlength="28" autocomplete="off" /></label>
+          <label class="line"><span>Имя и отчество</span><input name="m-first" value="Анна Петровна" maxlength="36" autocomplete="off" /></label>
+          <div class="line-pair">
+            <label class="line"><span>Дата рождения</span><input name="m-born" value="12.03.1941" maxlength="20" autocomplete="off" /></label>
+            <label class="line"><span>Дата смерти</span><input name="m-died" value="05.09.2025" maxlength="20" autocomplete="off" /></label>
+          </div>
+          <label class="line"><span>Эпитафия, если нужна</span><input name="m-epi" value="Помним и любим" maxlength="60" autocomplete="off" /></label>
+          <fieldset class="opts"><legend>Форма камня</legend>
+            <label><input type="radio" name="m-shape" value="stele" checked /><span>Стела</span></label>
+            <label><input type="radio" name="m-shape" value="rock" /><span>С колотыми краями</span></label>
+            <label><input type="radio" name="m-shape" value="arch" /><span>С аркой</span></label>
+          </fieldset>
+          <fieldset class="opts"><legend>Шрифт</legend>
+            <label><input type="radio" name="m-font" value="strict" checked /><span>Строгий</span></label>
+            <label><input type="radio" name="m-font" value="classic" /><span>Классический</span></label>
+          </fieldset>
+          <fieldset class="opts"><legend>Цвет букв</legend>
+            <label><input type="radio" name="m-ink" value="silver" checked /><span>Серебро</span></label>
+            <label><input type="radio" name="m-ink" value="gold" /><span>Золото</span></label>
+          </fieldset>
+          <button class="btn" type="button" data-maket-send><span class="btn-txt">Отправить макет мастеру</span><span class="btn-ico" set:html={arrow} /></button>
+        </div>
+        <div class="stage" aria-live="polite">
+          <div class="plaque shape-stele font-strict ink-silver" data-plaque>
+            <div class="portrait" aria-hidden="true"><span>Портрет</span></div>
+            <p class="pl-last" data-out="m-last">Соколова</p>
+            <p class="pl-first" data-out="m-first">Анна Петровна</p>
+            <p class="pl-dates"><span data-out="m-born">12.03.1941</span> – <span data-out="m-died">05.09.2025</span></p>
+            <p class="pl-epi" data-out="m-epi">Помним и любим</p>
+          </div>
+          <div class="plinth" aria-hidden="true"></div>
+          <p class="stage-note">Пример макета. Размер букв и место портрета мастер подберёт под ваш камень.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews" aria-labelledby="rev-h">
+      <div class="sec-head">
+        <h2 class="h2" id="rev-h" data-title>Отзывы</h2>
+        <p data-rise>У мастерской 5,0 в 2ГИС по 12 оценкам. Вот четыре отзыва, имена сокращены.</p>
+      </div>
+      <ul class="rev-list">
+        {reviews.map((r) => (
+          <li class="rev" data-row>
+            <p class="rev-who"><span>{r.name}</span><span>{r.date}</span></p>
+            <blockquote><p>{r.text}</p></blockquote>
+          </li>
+        ))}
+      </ul>
+      <div class="sec-foot"><a class="link" href={company.gisReviews} target="_blank" rel="noopener">Все отзывы в 2ГИС</a></div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-h">
+      <div class="sec-head"><h2 class="h2" id="faq-h" data-title>Вопросы</h2></div>
+      <div class="faq-list">
+        {faq.map((f, i) => (
+          <details class="qa" data-row open={i === 0}>
+            <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="request" id="request" aria-labelledby="req-h">
+      <div class="req-img" aria-hidden="true"><Pic name="sea" alt="" sizes="(max-width: 900px) 100vw, 55vw" widths={[640, 960, 1400, 1971]} /></div>
+      <div class="req-in">
+        <div class="sec-head">
+          <h2 class="h2" id="req-h" data-title>Обсудим памятник</h2>
+          <p data-rise>Оставьте телефон: перезвоним, ответим на вопросы и прикинем стоимость.</p>
+        </div>
+        <div class="req-grid">
+        <form class="req-form" data-form novalidate>
+          <fieldset class="opts opts-topic"><legend>Что нужно</legend>
+            {topics.map((t) => <label><input type="checkbox" name="topic" value={t} /><span>{t}</span></label>)}
+          </fieldset>
+          <label class="line"><span>Имя</span><input name="name" autocomplete="given-name" required maxlength="40" /></label>
+          <label class="line"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7" maxlength="20" /></label>
+          <label class="line"><span>Комментарий</span><textarea name="comment" rows="3" maxlength="800" data-comment></textarea></label>
+          <label class="agree"><input type="checkbox" name="agree" required /><span>Даю <a href={`${base}consent/`}>согласие на обработку персональных данных</a></span></label>
+          <button class="btn" type="submit"><span class="btn-txt">Отправить заявку</span><span class="btn-ico" set:html={arrow} /></button>
+          <p class="form-msg" role="status" aria-live="polite" data-form-msg></p>
+        </form>
+        <dl class="contacts">
+          <div><dt>Телефон</dt><dd><a href={`tel:${company.tel}`}>{company.phone}</a></dd></div>
+          <div><dt>Адрес</dt><dd>{company.city}, {company.address},<br />{company.addressNote}</dd></div>
+          <div><dt>Часы</dt><dd>{company.hours}</dd></div>
+          <div><dt>Как добраться</dt><dd><a href={company.yandex} target="_blank" rel="noopener">Яндекс Карты</a> · <a href={company.gis} target="_blank" rel="noopener">2ГИС</a></dd></div>
+        </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-cols">
+      <div><h3>Мастерская</h3><a href="#about">О мастерской</a><a href="#work">Как делаем</a><a href="#reviews">Отзывы</a></div>
+      <div><h3>Заказ</h3><a href="#prices">Цены</a><a href="#maket">Макет надписи</a><a href="#faq">Вопросы</a></div>
+      <div><h3>Связь</h3><a href={`tel:${company.tel}`}>{company.phone}</a><span>{company.address}</span><span>{company.hours}</span></div>
+      <div><h3>Документы</h3><a href={`${base}privacy/`}>Политика данных</a><a href={`${base}consent/`}>Согласие</a></div>
+    </div>
+    <p class="foot-mark metal" data-wordmark aria-hidden="true">Скиф Гранит</p>
+    <p class="foot-note">© 2026 Скиф Гранит, Владивосток. Черновик сайта от студии <a href="https://orbient.pro" target="_blank" rel="noopener">Orbient</a>. Иллюстрации на черновике созданы нейросетью, на сайте их заменят фотографии мастерской.</p>
+  </footer>
+
+  <div class="dock" data-dock>
+    <a class="dock-call" href={`tel:${company.tel}`}>Позвонить</a>
+    <a class="dock-req" href="#request">Заявка</a>
+  </div>
+</Base>
