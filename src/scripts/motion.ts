@@ -112,14 +112,6 @@ function pointer() {
     b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.12); y((e.clientY - r.top - r.height / 2) * 0.25); }, o);
     b.addEventListener('pointerleave', () => { x(0); y(0); }, o);
   });
-  // Макет слегка поворачивается за курсором
-  const stage = q('.stage'), plaque = q('[data-plaque]');
-  if (stage && plaque) {
-    gsap.set(plaque, { transformPerspective: 1000 });
-    const rx = gsap.quickTo(plaque, 'rotationX', { duration: 0.9, ease: 'power3' }), ry = gsap.quickTo(plaque, 'rotationY', { duration: 0.9, ease: 'power3' });
-    stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 10); rx((0.5 - (e.clientY - r.top) / r.height) * 6); }, o);
-    stage.addEventListener('pointerleave', () => { rx(0); ry(0); }, o);
-  }
   return () => off.abort();
 }
 

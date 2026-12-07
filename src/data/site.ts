@@ -16,7 +16,7 @@ export const nav = [
   { href: '#about', label: 'Мастерская' },
   { href: '#work', label: 'Как делаем' },
   { href: '#prices', label: 'Цены' },
-  { href: '#maket', label: 'Макет надписи' },
+  { href: '#constructor', label: 'Конструктор' },
   { href: '#reviews', label: 'Отзывы' },
   { href: '#request', label: 'Контакты' },
 ];

@@ -13,40 +13,6 @@ if (menu && burger) {
 
 const form = $<HTMLFormElement>('[data-form]');
 const comment = $<HTMLTextAreaElement>('[data-comment]');
-const pickTopic = (t: string) => {
-  const box = form && $$<HTMLInputElement>('input[name=topic]', form).find((i) => i.value === t);
-  if (box) box.checked = true;
-};
-
-// Макет надписи: всё, что набрано, сразу появляется на камне
-const maket = $<HTMLElement>('[data-maket]');
-const plaque = $<HTMLElement>('[data-plaque]');
-if (maket && plaque) {
-  const val = (n: string) => ($<HTMLInputElement>(`[name="${n}"]`, maket)?.value || '').trim();
-  const radio = (n: string) => $<HTMLInputElement>(`[name="${n}"]:checked`, maket)!.value;
-  const draw = () => {
-    $$<HTMLElement>('[data-out]', plaque).forEach((o) => { o.textContent = val(o.dataset.out!); });
-    $<HTMLElement>('.pl-epi', plaque)!.hidden = !val('m-epi');
-    plaque.className = `plaque shape-${radio('m-shape')} font-${radio('m-font')} ink-${radio('m-ink')}`;
-  };
-  maket.addEventListener('input', draw);
-  maket.addEventListener('change', draw);
-  $('[data-maket-send]', maket)!.addEventListener('click', () => {
-    const shape = $<HTMLElement>('[name="m-shape"]:checked + span', maket)!.textContent;
-    const font = $<HTMLElement>('[name="m-font"]:checked + span', maket)!.textContent;
-    const ink = $<HTMLElement>('[name="m-ink"]:checked + span', maket)!.textContent;
-    const lines = [
-      `Макет надписи: ${[val('m-last'), val('m-first')].filter(Boolean).join(' ')}`,
-      `Даты: ${val('m-born')} – ${val('m-died')}`,
-      val('m-epi') && `Эпитафия: ${val('m-epi')}`,
-      `Камень: ${shape?.toLowerCase()}, шрифт: ${font?.toLowerCase()}, буквы: ${ink?.toLowerCase()}`,
-    ].filter(Boolean);
-    if (comment) comment.value = lines.join('\n');
-    pickTopic('Памятник');
-    document.querySelector('#request')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    setTimeout(() => form?.querySelector<HTMLInputElement>('[name=name]')?.focus({ preventScroll: true }), 900);
-  });
-}
 
 // Кнопки «узнать цену» отмечают тему заявки
 $$<HTMLElement>('[data-topic]').forEach((a) => a.addEventListener('click', () => {
